@@ -23,28 +23,28 @@ description: Use when writing or analyzing code or scripts, debugging, reviewing
 
 ## 2. Loop Engineering（闭环工程）
 
-Loop Engineering 是开发任务的默认编排方式：尽可能把任务拆成可观察、可验证、可退出的小闭环，依次完成并检查。
+Loop Engineering 是开发任务的默认编排方式。尽可能把任务拆成可观察、可验证、可退出的小闭环，按依赖推进。
 
 ### 2.1 完整闭环
 
 每个完整 loop 按以下顺序推进：
 
 1. **Intent（意图）**：确认目标、边界、非目标、完成标准和退出条件（如用户确认、测试通过、问题复现消失）；缺失先补齐，按全局规则的「查证与确认」处理不确定事项，不猜测。
-2. **Plan（路径）**：按 §2.2 任务分流选择最轻可行载体。
+2. **Plan（路径）**：按 §2.2 确定设计与计划的深度。
 3. **Act（执行）**：只做当前 loop 的最小必要改动；不扩大范围，不顺手重构无关内容。
-4. **Check（检查）**：用 diff、测试、脚本输出、截图或人工确认等证据检查结果；声称完成前必须经过检查。
-5. **Adjust（修正）**：检查失败不能结束，修正后回到 Check；检查通过才进入下一个 loop。
-6. **Close（收口）**：说明完成内容、验证证据和剩余风险；不要把过程噪音写入文档。
+4. **Check（检查）**：用与完成标准相符的证据验证结果。需要 review 时主动发起，修正后主动复审，直至当前版本通过审查。
+5. **Adjust（修正）**：在当前范围内修正可处理的问题，再回到 Check。受阻时继续推进可独立完成的工作。
+6. **Close（收口）**：检查通过后说明完成内容、验证证据和剩余风险。受阻时说明已验证范围、未完成项和继续条件。不要把过程噪音写入文档。
 
 ### 2.2 任务分流与升级
 
+按复杂度、风险与交付要求选用最轻可行的设计与计划方式。现有方式不足以对齐关键决策、控制风险或满足交付要求时升级。
+
 | 任务 | 判断条件 | 执行方式 |
 | --- | --- | --- |
-| 轻量 | 需求清晰、低风险，如修小 bug、补函数、当前会话可完成 | 直接做；会话内 TODO / checklist 可选，不调用 grilling / Superpowers，不写 spec / plans |
-| 中等 | 需求模糊，但任务不大 | `/grilling` 对齐后用短方案或会话内 TODO 跟踪；不升级 Superpowers，不默认落文档，不落设计文档 |
-| 重型 | 任务大、风险高、需要审计和对齐，如跨模块、多方案、跨会话或用户要求计划文档 | Superpowers（`brainstorming`），升级为 spec / plans / subagent 编排，确认后再实施；需求已清晰时不必再 grilling |
-
-只有当前 loop 的信息不足、风险过高或无法可靠恢复时才升级，不为流程完整而升级。
+| 轻量 | 需求明确、改动局部、风险低 | 直接推进，可用会话内 TODO 跟踪 |
+| 中等 | 需要对齐关联决策、协调多个步骤或分段验证 | 用短方案或会话内 TODO 跟踪。用户希望逐项推敲已有方案时，优先用 `/grilling` |
+| 重型 | 影响范围广、风险高或需要书面对齐与交接 | 需要比较设计选项并对齐关键取舍时用 `/brainstorming`。方案明确后，按需用 `/writing-plans` 编写实施计划 |
 
 ## 3. 通用代码规范
 
@@ -105,4 +105,4 @@ Loop Engineering 是开发任务的默认编排方式：尽可能把任务拆成
 | 用户要求审查 PR、提供 PR 编号/URL，或对分支变更集做 review | `/pr-review` |
 | 用户要求处理 PR review comment，或提供 review 结论要求跟进 | `/handle-review` |
 
-涉及调试、测试、实现功能或代码变更时，还须检查对应系统 skill（如 `systematic-debugging`、`test-driven-development`）；`grilling` / Superpowers 仅按开发任务分流触发，不因有代码变更自动调用 `brainstorming`。Git 操作按全局规则调用 `/git-workflow`。
+涉及调试、测试、实现功能或代码变更时，还须检查对应系统 skill（如 `systematic-debugging`、`test-driven-development`）。Git 操作按全局规则调用 `/git-workflow`。
