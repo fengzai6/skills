@@ -1,6 +1,7 @@
 # Agent Note: 全局规范主动分派子代理
 
 Status: implemented
+Archived: 2026-12-08
 
 ## Problem
 
