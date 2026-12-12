@@ -35,8 +35,9 @@ metadata:
 
 1. 把成立和部分成立的结论合并成一份边界清晰的修复 brief。
 2. 只派一个 subagent，不复刻对话历史；提供目标、必读文件、结论依据、修复范围和验证要求。
-3. 要求 subagent 禁止再派子智能体；完成最小修复、运行项目已有相关测试，并按项目约定提交本地 commit。
-4. 修复完成后，按 [code-review](../code-review/SKILL.md) 基于修复前后的 diff 做一次 scoped re-review，逐条确认结论是否关闭。
+3. 在简报中明确：subagent 只做最小修复、运行项目已有相关测试，返回本批次的 diff 和测试结果；不得再派子智能体，不执行任何 Git 写操作或远程写操作。
+4. 主代理按 [code-review](../code-review/SKILL.md) 复审修复前后的实际差异，区分已有改动，逐条确认结论是否关闭。
+5. 只有用户明确授权提交且复审通过后，主代理才按 [git-workflow](../git-workflow/SKILL.md) 提交本批次修复。例如「修好这条评论」不授权暂存或提交，「修好并提交」不授权 push。
 
 ## 返回结果
 
@@ -46,7 +47,7 @@ metadata:
 - 成立 / 部分成立 / 不成立 / 需确认
 - 判断依据
 - 修复或未修原因
-- 修复 commit 和复核结果
+- 测试与复审结果；仅在实际提交后附 commit
 
 收尾时询问用户是否需要 push、回复 PR comment、resolve thread 或合并 PR 等远程操作。
 

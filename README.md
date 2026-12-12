@@ -57,7 +57,7 @@
 | [skills/dev-standards/SKILL.md](skills/dev-standards/SKILL.md) | 3850 |
 | [skills/git-workflow/SKILL.md](skills/git-workflow/SKILL.md) | 1085 |
 | [skills/git-workflow/references/issue-pr.md](skills/git-workflow/references/issue-pr.md) | 2281 |
-| [skills/handle-review/SKILL.md](skills/handle-review/SKILL.md) | 650 |
+| [skills/handle-review/SKILL.md](skills/handle-review/SKILL.md) | 756 |
 | [skills/interaction-standards/SKILL.md](skills/interaction-standards/SKILL.md) | 2168 |
 | [skills/man-day-quote/SKILL.md](skills/man-day-quote/SKILL.md) | 2645 |
 | [skills/pr-review/SKILL.md](skills/pr-review/SKILL.md) | 1176 |
