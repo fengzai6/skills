@@ -43,6 +43,10 @@
   - 路径: [skills/man-day-quote/SKILL.md](skills/man-day-quote/SKILL.md)
   - 用途: 人天报价（调用后先问方式与落地路径；线 A 直接估 / 线 B 先设计再估；确认后 py 生成 xlsx）
 
+### 仓库维护专用
+
+在本仓库中显式调用 [`$workflow-evolution`](.agents/skills/workflow-evolution/SKILL.md) 可只读审视多模型开发工作流，也可附上具体问题。该技能不随顶层 `skills/` 分发。
+
 ## 文件 Token 统计
 
 <!-- token-stats:start -->
