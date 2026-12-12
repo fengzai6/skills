@@ -19,7 +19,8 @@ metadata:
 | ------------------------------------------- | ---------------------------------------------- |
 | 写或改 React 组件、Hook、路由、状态、样式     | [references/react.md](references/react.md)     |
 | 列表/画布节点数量大、拖拽、渲染卡顿           | [references/performance.md](references/performance.md) |
-| 删除、清空、覆盖、批量操作、支付、发布等      | [references/interaction.md](references/interaction.md) |
+
+设计、实现或审查界面与交互时，读取 `/interaction-standards`，包括删除、批量操作、支付、发布等操作的确认与恢复规则。
 
 ## 1. 命名与导入规范
 

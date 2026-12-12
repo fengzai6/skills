@@ -99,6 +99,7 @@ Loop Engineering 是开发任务的默认编排方式。尽可能把任务拆成
 
 | 触发条件 | Skill |
 | --- | --- |
+| 设计、实现、调整或审查界面与交互流程，包括表单、导航、操作反馈、加载与错误状态 | `/interaction-standards` |
 | 涉及 TypeScript / TS / TSX、`tsconfig.json`、类型定义（含 Node.js 后端、脚本、工具链），或 React / Next.js 组件、hooks、路由、状态管理、样式 | `/ts-standards` |
 | 用户要求审查测试，或即将开 PR、大任务完成后可能遗漏测试 | `/test-review` |
 | 用户要求审查代码变更、diff、commit 或实现 | `/code-review` |

@@ -19,7 +19,7 @@ Status: implemented
   - 新增「导出规范」：命名导出优先、禁止桶导出、单一职责文件。
 - `references/react.md` 收录 React 与前端专属规则：组件规范（含 Props 命名、SVG 导入）、App.tsx 组合根、React Router 路由、Zustand 状态管理、Hook 编写、服务层请求 Hook、react-compiler 与 useEffect 依赖约束、Tailwind 与 antd 样式覆盖、前端目录结构。
 - `references/performance.md` 收录大规模渲染优化：虚拟列表选型（antd Listy / `@rc-component/listy`）、高度不定的虚拟列表的估算-实测修正流程、滚动容器高度实时计算、拖拽场景的分级渲染。
-- `references/interaction.md` 收录危险操作二次确认：必须确认与无需确认的操作边界、确认组件复用与文案要求。
+- `references/interaction.md` 是本次分册时的危险操作确认归属，当前由 [独立交互规范](../process/2026-12-09-interaction-standards.md) 承接；其余分册决定继续适用。
 
 每个 reference 首行声明自己的读取时机，SKILL.md 索引表格的「场景」列给出同等的触发描述，并明确要求命中场景时先读对应文件再写代码。
 

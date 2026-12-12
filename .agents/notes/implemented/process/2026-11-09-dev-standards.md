@@ -16,6 +16,8 @@ Status: implemented
 
 既有[规范归属边界](../../implemented/process/2026-11-03-main-rules-ownership.md)部分重叠：本决策调整通用开发约束的加载位置，原有专项承接关系继续适用。[查证确认与文件拆分边界](../../implemented/process/2026-11-03-main-rules-execution-boundaries.md)、[按技术栈命名](../../implemented/process/2026-11-03-stack-aware-naming.md)和第一轮去重记录保留其独立决定，不归档；后端提案属于独立领域草稿。
 
+界面任务通过 [独立交互规范](2026-12-09-interaction-standards.md) 按需加载交互要求，沿用本篇的开发专项入口机制。
+
 ## Alternatives considered
 
 - **保留在 main，仅补章节适用条件（未采用）**：修改少、无需额外发现入口，但开发正文仍常驻，不能减少普通对话接收的无关内容。

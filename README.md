@@ -18,6 +18,9 @@
 - `ts-standards`
   - 路径: [skills/ts-standards/SKILL.md](skills/ts-standards/SKILL.md)
   - 用途: TypeScript 项目编码规范（前端、Node.js 后端、脚本、工具链），前端细节见 `references/`
+- `interaction-standards`
+  - 路径: [skills/interaction-standards/SKILL.md](skills/interaction-standards/SKILL.md)
+  - 用途: 按界面任务加载的交互规范，涵盖信息呈现、状态反馈、上下文保留及撤销与确认，按当前任务范围采用
 - `business-roadmap`
   - 路径: [skills/business-roadmap/SKILL.md](skills/business-roadmap/SKILL.md)
   - 用途: 用户主动调用时进行业务宏观规划，梳理发展方向、演进阶段、关键依赖与成功判据
@@ -51,15 +54,15 @@
 | [rules/main.md](rules/main.md) | 2179 |
 | [skills/business-roadmap/SKILL.md](skills/business-roadmap/SKILL.md) | 536 |
 | [skills/code-review/SKILL.md](skills/code-review/SKILL.md) | 1811 |
-| [skills/dev-standards/SKILL.md](skills/dev-standards/SKILL.md) | 3802 |
+| [skills/dev-standards/SKILL.md](skills/dev-standards/SKILL.md) | 3850 |
 | [skills/git-workflow/SKILL.md](skills/git-workflow/SKILL.md) | 1085 |
 | [skills/git-workflow/references/issue-pr.md](skills/git-workflow/references/issue-pr.md) | 2281 |
 | [skills/handle-review/SKILL.md](skills/handle-review/SKILL.md) | 650 |
+| [skills/interaction-standards/SKILL.md](skills/interaction-standards/SKILL.md) | 2168 |
 | [skills/man-day-quote/SKILL.md](skills/man-day-quote/SKILL.md) | 2645 |
 | [skills/pr-review/SKILL.md](skills/pr-review/SKILL.md) | 1176 |
 | [skills/test-review/SKILL.md](skills/test-review/SKILL.md) | 1140 |
-| [skills/ts-standards/SKILL.md](skills/ts-standards/SKILL.md) | 1233 |
-| [skills/ts-standards/references/interaction.md](skills/ts-standards/references/interaction.md) | 263 |
+| [skills/ts-standards/SKILL.md](skills/ts-standards/SKILL.md) | 1247 |
 | [skills/ts-standards/references/performance.md](skills/ts-standards/references/performance.md) | 515 |
 | [skills/ts-standards/references/react.md](skills/ts-standards/references/react.md) | 1827 |
 
