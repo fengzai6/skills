@@ -19,7 +19,7 @@ Status: implemented
    - 更新 `rules/main.md`、`skills/dev-standards/SKILL.md`、`skills/git-workflow/SKILL.md` 与 `skills/handle-review/SKILL.md`：在非主分支完成改动且验证/复审通过后，允许按 `git-workflow` 自动执行具名 `git add`（跳过本地配置）与本地 `git commit`。
    - 保留原有安全护栏：`git push`、建 issue、开/改/合 PR、回复或 resolve PR 评论、force push 必须获用户明确授权；主分支提交默认先询问是否新建功能分支（仓库另有明确约定除外）；验证未通过、存在需确认歧义或工作区混入本地配置时不自动提交；若按需派发修复 subagent，子代理仍只交回 diff 与验证结果，由主代理复审验证通过后统一提交。
 2. **拆分 `git-workflow` 本地分支收尾与远程交付**：
-   - `skills/git-workflow/SKILL.md` 拆分为阶段 1（本地提交）、阶段 2（本地分支收尾：工作区边界核查 → 有测试栈且非简单逻辑时按 `/test-review` 核查并跑通验证 → 笔记校验 → 可选独立 reviewer 闭环 → 本地 commit 并停在本地就绪状态）、阶段 3（远程交付：Issue + PR）。
+   - `skills/git-workflow/SKILL.md` 拆分为阶段 1（本地提交）、阶段 2（本地分支收尾：工作区边界核查 → 有测试栈且非简单逻辑时按 `dev-standards` 测试规范核查并跑通验证 → 笔记校验 → 可选独立 reviewer 闭环 → 本地 commit 并停在本地就绪状态）、阶段 3（远程交付：Issue + PR）。（`test-review` 后续已移除并收敛至 `dev-standards`，详见 [精简全局规则、移除 test-review 与补齐外部工具依赖](2026-12-30-rules-cleanup-codegraph-and-remove-test-review.md)。）
    - `skills/git-workflow/references/issue-pr.md` 新增条件章节 `## Final Review`（走完独立 reviewer 闭环达成 LGTM 且获授权推送开 PR 或更新 PR 时写入）；第 5 步可选 PR review 新增「独立 reviewer 并处理直到 LGTM」选项供用户直接选择，且推送前已对当前最终提交达成 LGTM 且无新增改动时跳过建 PR 后的二次询问。
 3. **补齐无 PR 本地分支审查与独立 reviewer 审修闭环**：
    - `skills/pr-review/SKILL.md` 明确无 PR 的本地分支跳过 PR 归属判断与回复询问，并在存在未提交本地改动时以 `merge-base` 到当前工作区最终状态为审查范围。

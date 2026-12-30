@@ -32,7 +32,8 @@
 | [czm15053/write-notes-like-deepseek](https://github.com/czm15053/write-notes-like-deepseek) | `write-notes-like-deepseek` | `dev-standards` 要求重要改动在实施前记录决策，提交前校验笔记。安装时保留配套脚本。 |
 | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) | `grilling` | 用户希望逐项推敲已有方案时，`dev-standards` 优先使用。 |
 | [obra/superpowers](https://github.com/obra/superpowers) | `brainstorming`、`writing-plans` | 复杂任务需要比较设计取舍时用前者，方案确定后按需用后者编写实施计划。 |
-| [obra/superpowers](https://github.com/obra/superpowers) | `systematic-debugging`、`test-driven-development`、`verification-before-completion` | 分别用于排查故障、测试驱动开发和交付前验证。`test-review` 补测后也用最后一项确认测试跑通。 |
+| [obra/superpowers](https://github.com/obra/superpowers) | `systematic-debugging`、`test-driven-development`、`verification-before-completion` | 分别用于排查故障、测试驱动开发和交付前验证。 |
+| [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) | `codegraph`（CLI / MCP） | 可选外部工具。当目标仓库存在 `.codegraph/` 时，`rules/main.md` 引导优先用 `codegraph_explore` 或 `codegraph explore` 做代码图谱检索；无 `.codegraph/` 时跳过。 |
 
 `man-day-quote` 在「先设计再报价」时也可用 `brainstorming`。没有 Superpowers 时，可改用 OpenSpec，或直接与用户确认范围和方案后再报价。
 
@@ -41,7 +42,7 @@
 ### 可用 Rules
 
 - `main`
-  - 路径: [rules/main.md](rules/main.md) (2271 tokens)
+  - 路径: [rules/main.md](rules/main.md) (2109 tokens)
   - 用途: 所有对话通用的行为约束与 Skill 入口；开发任务先读取 `dev-standards`，再按需加载专项规范
 
 ### 可用 Skills
@@ -70,16 +71,17 @@
 - `git-workflow`
   - 路径: [skills/git-workflow/SKILL.md](skills/git-workflow/SKILL.md)
   - 用途: Git 本地提交与本地分支收尾约定（分支命名、commit、gh 沙箱）；Issue/PR 远程交付流程与正文规则见 `references/`
-- `test-review`
-  - 路径: [skills/test-review/SKILL.md](skills/test-review/SKILL.md)
-  - 用途: 用户点名、即将开 PR、或大任务完成怕遗漏时审查测试完备性并按需补测
 - `man-day-quote`
   - 路径: [skills/man-day-quote/SKILL.md](skills/man-day-quote/SKILL.md)
   - 用途: 人天报价（调用后先问方式与落地路径；线 A 直接估 / 线 B 先设计再估；确认后 py 生成 xlsx）
 
+### 个人参考配置
+
+- `jsons/`：本机常用参考配置示例（不含真实密钥），包括 [jsons/mcp.json](jsons/mcp.json) 与 [jsons/claude-settings.json](jsons/claude-settings.json)，按个人环境自行调整，不随顶层 `skills/` 分发。
+
 ### 仓库维护专用
 
-在本仓库中显式调用 [`$workflow-evolution`](.agents/skills/workflow-evolution/SKILL.md) 可只读审视多模型开发工作流，也可附上具体问题。该技能不随顶层 `skills/` 分发。
+在本仓库中显式调用 [`$workflow-evolution`](.agents/skills/workflow-evolution/SKILL.md) 可只读审视多模型开发工作流，也可附上具体问题。该技能不随顶层 `skills/` 分发。运行 `node scripts/check-repo.mjs`（或 `yarn check` / `npm run check`）可校验 skill frontmatter、相对链接及已安装的笔记校验脚本。
 
 ## 文件 Token 统计
 
@@ -89,21 +91,20 @@
 
 | 文件 | Tokens |
 | --- | ---: |
-| [rules/main.md](rules/main.md) | 2271 |
+| [rules/main.md](rules/main.md) | 2109 |
 | [skills/business-roadmap/SKILL.md](skills/business-roadmap/SKILL.md) | 536 |
-| [skills/code-review/SKILL.md](skills/code-review/SKILL.md) | 1811 |
-| [skills/dev-standards/SKILL.md](skills/dev-standards/SKILL.md) | 3865 |
-| [skills/git-workflow/SKILL.md](skills/git-workflow/SKILL.md) | 1477 |
+| [skills/code-review/SKILL.md](skills/code-review/SKILL.md) | 1836 |
+| [skills/dev-standards/SKILL.md](skills/dev-standards/SKILL.md) | 4023 |
+| [skills/git-workflow/SKILL.md](skills/git-workflow/SKILL.md) | 1506 |
 | [skills/git-workflow/references/issue-pr.md](skills/git-workflow/references/issue-pr.md) | 2729 |
 | [skills/handle-review/SKILL.md](skills/handle-review/SKILL.md) | 982 |
-| [skills/handle-review/references/review-loop.md](skills/handle-review/references/review-loop.md) | 1682 |
+| [skills/handle-review/references/review-loop.md](skills/handle-review/references/review-loop.md) | 1680 |
 | [skills/interaction-standards/SKILL.md](skills/interaction-standards/SKILL.md) | 2168 |
 | [skills/man-day-quote/SKILL.md](skills/man-day-quote/SKILL.md) | 2645 |
 | [skills/pr-review/SKILL.md](skills/pr-review/SKILL.md) | 1338 |
-| [skills/test-review/SKILL.md](skills/test-review/SKILL.md) | 1140 |
-| [skills/ts-standards/SKILL.md](skills/ts-standards/SKILL.md) | 1247 |
+| [skills/ts-standards/SKILL.md](skills/ts-standards/SKILL.md) | 1409 |
 | [skills/ts-standards/references/performance.md](skills/ts-standards/references/performance.md) | 515 |
-| [skills/ts-standards/references/react.md](skills/ts-standards/references/react.md) | 1827 |
+| [skills/ts-standards/references/react.md](skills/ts-standards/references/react.md) | 1995 |
 
 <!-- token-stats:end -->
 

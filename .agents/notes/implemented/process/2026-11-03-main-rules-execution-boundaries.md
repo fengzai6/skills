@@ -18,6 +18,8 @@ Status: implemented
 
 本决策补充 [第一轮保守去重](../../implemented/process/2026-11-03-main-rules-deduplication.md) 的确认与模块化边界，不取代其分流和调用流程去重决定；两篇互链。TypeScript 分册与报价记录不受本决策影响。
 
+通用开发约束的后续加载位置由 `dev-standards` 承接；超过 500 行文件的拆分确认边界后续调整为仅在扩大任务范围或改变公共导出契约时先确认，详见 [精简全局规则、移除 test-review 与补齐外部工具依赖](2026-12-30-rules-cleanup-codegraph-and-remove-test-review.md)。
+
 ## Alternatives considered
 
 - **仅维持第一轮文字去重（未采用）**：能够保留全部执行习惯，但不能减少上述可查证事实的提问和简单逻辑的机械拆分。

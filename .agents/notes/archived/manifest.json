@@ -1,6 +1,7 @@
 {
   "version": 1,
   "files": {
+    "archived/process/2026-11-03-remove-codegraph.md": "sha256:cbd97e207bdb2b5258a77083b28ab6c910d79e0c57c56975263007f77a259ffa",
     "archived/process/2026-11-24-proactive-subagent-delegation.md": "sha256:57a44047048243d7bdb6395e6df0e257eeef3b4919068387a384c64dde738ddb",
     "archived/process/2026-12-12-handle-review-git-authorization.md": "sha256:6e4029c2636a614c67c51e9fd8dd3714e126a14704461a9a25c10786880119f5"
   }

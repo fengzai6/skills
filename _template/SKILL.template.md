@@ -1,40 +1,22 @@
 ---
 name: skill-name
-description: 一句话描述该 skill 的功能
-argument-hint: 可选参数提示
+description: Use when [specific triggering conditions without summarizing the workflow].
 user-invocable: true
 metadata:
-  author: fengzai6
+  author: nacho
   version: 0.1.0
 ---
 
-# Skill 名称
+# Skill Name
 
-你正在帮助用户完成 [具体任务]。
+一句说明该 skill 解决什么问题及适用边界。
 
-## 核心原则
+## 工作流
 
-- 原则 1
-- 原则 2
+1. 核对目标、约束与缺失信息。
+2. 按步骤执行核心动作。
+3. 验证输出并收口。
 
----
+## 参考资料
 
-## Phase 1: [阶段名称]
-
-**目标**: [阶段目标]
-
-**动作**:
-
-1. 步骤 1
-2. 步骤 2
-
----
-
-## Phase 2: [阶段名称]
-
-**目标**: [阶段目标]
-
-**动作**:
-
-1. 步骤 1
-2. 步骤 2
+复杂规则或低频场景拆到独立文件：参见 [references/example.md](references/example.md)。

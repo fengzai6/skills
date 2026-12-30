@@ -17,8 +17,9 @@
   "permissions": {
     "allow": [
       "mcp__codegraph__*",
+      "mcp__dbx__*",
       "mcp__framelink_figma_mcp__*",
-      "mcp__smart-search-toolset__*"
+      "mcp__tauri__*"
     ],
     "deny": ["WebSearch", "WebFetch"]
   }

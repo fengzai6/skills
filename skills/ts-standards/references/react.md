@@ -2,6 +2,8 @@
 
 命中以下场景时读取本文件：写或改 React 组件、Hook、路由、状态管理、样式、Effect 依赖、前端组件目录结构。
 
+> **适用前提**：以下约定以目标项目实际使用的技术栈与依赖版本为准。React Router、Zustand、Ant Design、Tailwind CSS、`?react` SVG 导入及目录结构，仅在项目已采用对应方案或新建项目时适用，不要求为契合规范更换或引入框架。
+
 ## 1. 组件规范
 
 - **组件封装**: 对于重复出现的代码，应尽可能封装成通用组件或 hook。
@@ -58,7 +60,7 @@ function App() {
 - **代码结构**: React 组件代码必须遵循严格的顺序：state（状态定义）=> function（函数定义）=> useEffect（副作用处理）
 - **Effect**:
   - `useEffect` 的依赖数组只添加必要的数据依赖，禁止将函数添加到依赖数组中。例如依赖 `roomId` 时使用 `[roomId]`，不要写成 `[roomId, save]`。
-  - `useEffect` 里要调、且不应进依赖数组的函数，用 `useEffectEvent` 包一层。
+  - `useEffect` 里要调、且不应进依赖数组的函数，在项目 React 版本支持 `useEffectEvent`（如 React 19.2+）时用 `useEffectEvent` 包一层；旧版本按项目既有模式处理，不引入不存在的 API。
   - 包装结果**只允许**在 `useEffect` 里调用，禁止用作 JSX / `onClick` / 传给子组件。
   - 只给 effect 用：直接 `const fun = useEffectEvent(...)`。
   - effect 内外都要用：原函数留给外面，effect 内必须另包 `const funInEffect = useEffectEvent(fun)`：
@@ -91,7 +93,7 @@ return <button onClick={save}>保存</button>;
   - 当项目使用 Tailwind CSS，且需要对 antd 组件做语义化样式覆盖时，优先使用 `classNames`。
   - 只有在 `classNames` 无法满足需求时，才使用 `styles`。
 - **Tailwind CSS Important 规则**:
-  - 使用 Tailwind CSS 时，important 标记应放在类名尾部，如 `bg-red-500!`，而非头部。
+  - 使用 Tailwind CSS v4 时，important 标记放在类名尾部（如 `bg-red-500!`）；Tailwind CSS v3 仍使用前缀写法（如 `!bg-red-500`）。
 
 ## 9. 前端目录结构
 

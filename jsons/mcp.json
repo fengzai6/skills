@@ -4,16 +4,9 @@
     "command": "codegraph",
     "args": ["serve", "--mcp"]
   },
-  "smart-search-toolset": {
+  "dbx": {
     "type": "stdio",
-    "command": "uvx",
-    "args": [
-      "mcpstore-cli",
-      "run",
-      "--url",
-      "https://mcpmarket.cn/mcp/419c19bc1f1fc853ccd4a3da"
-    ],
-    "env": {}
+    "command": "~/.dbx/bin/dbx-mcp"
   },
   "framelink_figma_mcp": {
     "args": ["-y", "figma-developer-mcp", "--figma-api-key=", "--stdio"],
@@ -31,5 +24,10 @@
     "type": "stdio",
     "command": "uvx",
     "args": ["mcp-server-fetch"]
+  },
+  "tauri": {
+    "type": "stdio",
+    "command": "npx",
+    "args": ["-y", "@hypothesi/tauri-mcp-server"]
   }
 }

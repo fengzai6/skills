@@ -1,6 +1,7 @@
 # Agent Note: 移除 CodeGraph 规则
 
 Status: implemented
+Archived: 2026-12-30
 
 ## Problem
 

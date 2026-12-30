@@ -6,6 +6,7 @@
     "tiktoken": "^1.0.22"
   },
   "scripts": {
-    "prepare": "husky"
+    "prepare": "husky",
+    "check": "node scripts/check-repo.mjs"
   }
 }
