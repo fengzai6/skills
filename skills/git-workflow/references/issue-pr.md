@@ -2,7 +2,7 @@
 
 ## 触发与前置
 
-用户明确说开 PR / 建 issue / 收尾 / ship 等时执行。本地提交完成不自动进入本流程。
+用户明确说开 PR / 建 issue / push / ship / 远程收尾等时执行。本地提交与本地分支收尾不自动进入本流程。
 
 有未提交改动时，先按主 SKILL.md 的本地提交流程处理；仍在主分支且要开 PR 时，同样先询问建分支，用户坚持则不拦。
 
@@ -22,16 +22,20 @@
    - **非** draft；不默认 label / reviewer
 4. 输出 issue / PR 链接
 5. **可选 PR review**
-   - PR 创建完成并输出链接后，询问用户是否需要 review 该 PR，并给出两个选项：
-     - **独立 reviewer（推荐）**：由独立子智能体审查，减少当前实现上下文的影响。
+   - **去重**：若推送前已对当前最终提交走完完整收尾与独立 reviewer 审查闭环并达成 `Verdict: LGTM`（期间无新增改动），且 PR 正文已包含 `## Final Review`，跳过本步二次询问。
+   - 否则，PR 创建完成并输出链接后，询问用户是否需要 review 该 PR，并给出三个选项：
+     - **独立 reviewer（仅审查，推荐）**：由独立子智能体只读审查，减少当前实现上下文的影响。
+     - **独立 reviewer 并处理直到 LGTM**：由独立子智能体审查，主会话处理确认成立的缺陷并复审直至 LGTM。
      - **当前会话**：沿用当前上下文直接审查。
    - 选项中只写简短说明，不展开具体执行规则。
-   - **独立 reviewer**：派发一个全新、只读的 reviewer subagent 执行 `/pr-review` 的输入与审查流程。不向 subagent 复刻当前实现对话，只提供仓库路径、PR 编号或 URL、需求与验收摘要；要求其不修改文件、不回复 PR、不再派生子智能体，返回完整 review、需澄清项和 verdict。
+   - **独立 reviewer（仅审查）**：按 [独立 Reviewer 审查闭环](../../handle-review/references/review-loop.md) 的派发规范，派发全新、只读的 reviewer subagent 执行 `/pr-review`；当前环境不支持 subagent 时，说明原因并回退到当前会话。
+   - **独立 reviewer 并处理直到 LGTM**：转入 `/handle-review` 的 [独立 Reviewer 审查闭环](../../handle-review/references/review-loop.md)（已有 PR 模式）执行；LGTM 并本地提交后，再询问是否 `git push` 及同步更新 PR 正文（含 `## Final Review`）。
    - **当前会话**：由当前会话直接执行 `/pr-review`，沿用当前上下文。
-   - 用户未指定执行方式但直接要求 review 时，按推荐方式（独立 reviewer）执行。
-   - 选择独立 reviewer 时，主会话负责接收审查结果、核对结果与 PR diff 的一致性并向用户展示；需澄清项也由主会话向用户确认。审查结束后是否回复 PR，由 `/pr-review` 根据 PR 作者与当前 `gh` 登录身份判断。
-   - 当前环境不支持 subagent 时，说明原因并回退到当前会话执行 `/pr-review`。
+   - 用户未指定执行方式但直接要求 review 时，按推荐方式（独立 reviewer 仅审查）执行。
+   - 选择独立 reviewer（仅审查）时，主会话负责接收审查结果、核对结果与 PR diff 的一致性并向用户展示；需澄清项也由主会话向用户确认。审查结束后是否回复 PR，由 `/pr-review` 根据 PR 作者与当前 `gh` 登录身份判断。
    - 用户明确表示不需要 review → 不 review，不阻塞收尾
+
+**更新已有 PR**：若分支已在远端建 PR，后续走完独立 reviewer 审查闭环并获用户明确授权 `git push` 更新 PR 时，按实际变化同步更新 PR 正文（新增或更新 `## Final Review`，以及受影响的 Summary / Changes / Test plan）。
 
 **例外**：
 
@@ -90,6 +94,7 @@ Closes #<n>
 | `## Impact`           | 存在实际影响，且没有具体风险                                             | 受影响对象及实际变化；breaking 细节写在 `Breaking changes`，避免重复 |
 | `## Risk & Impact`    | 具体风险与实际影响同时存在                                               | 分别用 `Risk:` 和 `Impact:` 标明风险及受影响对象；breaking 细节写在 `Breaking changes`，避免重复 |
 | `## Breaking changes` | 有实际 breaking（调用方必须改）                                          | 什么变了、谁受影响、迁移/替代                    |
+| `## Final Review`     | 本分支走完独立 reviewer 审查闭环达成 `Verdict: LGTM`，且用户允许推送开 PR 或更新 PR | 审查方式（独立只读 reviewer）、最终 verdict、审查轮次与关键处理摘要（无发现一句说明；有修复概括最终关闭的阻断项；如有留痕的驳回依据或未采纳的非阻断 `Design Suggestions` 可简记）。基于最终交付状态，不记录中间尝试 |
 
 `Risk` 不写「无明显风险」等空泛结论。风险与影响的触发条件独立：只有一项成立时使用对应标题；两项都成立时使用 `Risk & Impact`，并在节内分别标明两类内容。合同变化写在 `Breaking changes`，不要重复同一段内容。
 

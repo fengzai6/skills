@@ -41,7 +41,7 @@
 ### 可用 Rules
 
 - `main`
-  - 路径: [rules/main.md](rules/main.md) (2179 tokens)
+  - 路径: [rules/main.md](rules/main.md) (2271 tokens)
   - 用途: 所有对话通用的行为约束与 Skill 入口；开发任务先读取 `dev-standards`，再按需加载专项规范
 
 ### 可用 Skills
@@ -66,10 +66,10 @@
   - 用途: 基于 code-review 审查 PR，按 PR 作者是否为当前 gh 登录账号决定是否询问回复到 PR
 - `handle-review`
   - 路径: [skills/handle-review/SKILL.md](skills/handle-review/SKILL.md)
-  - 用途: 验证 PR review 或用户提供的 review 结论，并派一个 subagent 处理确认成立的修复
+  - 用途: 核对 PR review 或用户提供的 review 结论并实施最小修复，支持独立 reviewer 审查修复直到 LGTM 闭环（见 `references/`）
 - `git-workflow`
   - 路径: [skills/git-workflow/SKILL.md](skills/git-workflow/SKILL.md)
-  - 用途: Git 本地提交约定（分支命名、commit、gh 沙箱）；Issue/PR 交付流程与正文规则见 `references/`
+  - 用途: Git 本地提交与本地分支收尾约定（分支命名、commit、gh 沙箱）；Issue/PR 远程交付流程与正文规则见 `references/`
 - `test-review`
   - 路径: [skills/test-review/SKILL.md](skills/test-review/SKILL.md)
   - 用途: 用户点名、即将开 PR、或大任务完成怕遗漏时审查测试完备性并按需补测
@@ -89,16 +89,17 @@
 
 | 文件 | Tokens |
 | --- | ---: |
-| [rules/main.md](rules/main.md) | 2179 |
+| [rules/main.md](rules/main.md) | 2271 |
 | [skills/business-roadmap/SKILL.md](skills/business-roadmap/SKILL.md) | 536 |
 | [skills/code-review/SKILL.md](skills/code-review/SKILL.md) | 1811 |
-| [skills/dev-standards/SKILL.md](skills/dev-standards/SKILL.md) | 3850 |
-| [skills/git-workflow/SKILL.md](skills/git-workflow/SKILL.md) | 1085 |
-| [skills/git-workflow/references/issue-pr.md](skills/git-workflow/references/issue-pr.md) | 2281 |
-| [skills/handle-review/SKILL.md](skills/handle-review/SKILL.md) | 756 |
+| [skills/dev-standards/SKILL.md](skills/dev-standards/SKILL.md) | 3865 |
+| [skills/git-workflow/SKILL.md](skills/git-workflow/SKILL.md) | 1477 |
+| [skills/git-workflow/references/issue-pr.md](skills/git-workflow/references/issue-pr.md) | 2729 |
+| [skills/handle-review/SKILL.md](skills/handle-review/SKILL.md) | 982 |
+| [skills/handle-review/references/review-loop.md](skills/handle-review/references/review-loop.md) | 1682 |
 | [skills/interaction-standards/SKILL.md](skills/interaction-standards/SKILL.md) | 2168 |
 | [skills/man-day-quote/SKILL.md](skills/man-day-quote/SKILL.md) | 2645 |
-| [skills/pr-review/SKILL.md](skills/pr-review/SKILL.md) | 1176 |
+| [skills/pr-review/SKILL.md](skills/pr-review/SKILL.md) | 1338 |
 | [skills/test-review/SKILL.md](skills/test-review/SKILL.md) | 1140 |
 | [skills/ts-standards/SKILL.md](skills/ts-standards/SKILL.md) | 1247 |
 | [skills/ts-standards/references/performance.md](skills/ts-standards/references/performance.md) | 515 |

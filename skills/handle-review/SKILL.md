@@ -1,6 +1,6 @@
 ---
 name: handle-review
-description: Use when handling pull request review comments or user-provided review findings and deciding which fixes to implement.
+description: Use when handling pull request review comments, acting on user-provided review findings, or running an independent reviewer loop to fix a branch until LGTM.
 user-invocable: true
 metadata:
   author: nacho
@@ -9,7 +9,10 @@ metadata:
 
 # 处理 Review
 
-作为编排者验证 review 结论，再把确认成立的修复批次交给一个 subagent。
+核对 review 结论并实施确认成立的最小修复。支持两种模式：
+
+- **处理已有 review 意见**（PR review comment 或用户提供的结论）：按本文件执行单次核对、修复、复审与收口。
+- **独立 reviewer 审查闭环**（用户要求走独立 reviewer 审查本分支并处理直到 LGTM）：先读取 [独立 Reviewer 审查闭环](references/review-loop.md)，复用本文件的核对与修复约束推进闭环。
 
 ## 输入
 
@@ -31,13 +34,13 @@ metadata:
 
 存在「需确认」项时先向用户确认；其余已确认项可合并成一个修复批次。
 
-## 派发修复
+## 执行修复与提交
 
-1. 把成立和部分成立的结论合并成一份边界清晰的修复 brief。
-2. 只派一个 subagent，不复刻对话历史；提供目标、必读文件、结论依据、修复范围和验证要求。
-3. 在简报中明确：subagent 只做最小修复、运行项目已有相关测试，返回本批次的 diff 和测试结果；不得再派子智能体，不执行任何 Git 写操作或远程写操作。
-4. 主代理按 [code-review](../code-review/SKILL.md) 复审修复前后的实际差异，区分已有改动，逐条确认结论是否关闭。
-5. 只有用户明确授权提交且复审通过后，主代理才按 [git-workflow](../git-workflow/SKILL.md) 提交本批次修复。例如「修好这条评论」不授权暂存或提交，「修好并提交」不授权 push。
+1. 将成立和部分成立的结论整理为清晰的修复范围与验证要求。
+2. **默认由主代理直接执行最小修复**并运行项目已有相关测试；仅在修复批次较大、可拆分隔离时按需派发一个修复 subagent。
+3. 若派发修复 subagent：不复刻对话历史，只给目标、必读文件、结论依据、修复范围与验证要求；明确其只做最小修复、运行相关测试并返回本批次 diff 和测试结果，不得再派子智能体，不得执行任何 Git 或远程写操作。
+4. 复审：单次外部 review 处理由主代理按 [code-review](../code-review/SKILL.md) 复审修复前后的实际差异，区分已有改动，逐条确认结论是否关闭；独立审查闭环则交回独立 reviewer 复审。
+5. 提交：复审与验证均通过后，在功能分支按 [git-workflow](../git-workflow/SKILL.md) 阶段 1 自动完成本地 commit（跳过本地配置；位于主分支时仍按规则先确认）。远程操作必须单独获用户明确授权。
 
 ## 返回结果
 
@@ -47,11 +50,11 @@ metadata:
 - 成立 / 部分成立 / 不成立 / 需确认
 - 判断依据
 - 修复或未修原因
-- 测试与复审结果；仅在实际提交后附 commit
+- 测试、复审结果与实际提交（如有）
 
-收尾时询问用户是否需要 push、回复 PR comment、resolve thread 或合并 PR 等远程操作。
+收尾时询问用户是否需要 push、更新/回复 PR、resolve thread 或合并 PR 等远程操作。
 
 ## 红线
 
 - 把不成立或需确认的结论硬改。
-- 未获明确授权就 push、回复 PR、resolve thread 或合并 PR。
+- 验证或复审未通过就自动提交；未获明确授权就执行 push、更新/回复 PR、resolve thread 或合并 PR。

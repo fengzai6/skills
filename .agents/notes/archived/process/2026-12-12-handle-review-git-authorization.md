@@ -1,6 +1,7 @@
 # Agent Note: Review 修复与提交分开授权
 
 Status: implemented
+Archived: 2026-12-30
 
 ## Problem
 

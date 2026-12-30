@@ -13,7 +13,8 @@ metadata:
 
 ## PR 归属判断
 
-获取 PR 时记录作者，并读取当前 `gh` 登录身份：
+- **仅本地分支（尚无对应 PR）**：跳过本节与 PR 回复步骤；审查结果仅作为内部输出，不调用 `gh pr view`，不询问是否回复 PR。
+- **已有 PR**：获取 PR 时记录作者，并读取当前 `gh` 登录身份：
 
 ```bash
 pr_author=$(gh pr view "$PR" --json author --jq '.author.login')
@@ -31,7 +32,7 @@ current_user=$(gh api user -q .login)
 支持：
 
 - PR 编号或 URL：使用 `gh pr view`、`gh pr diff` 获取描述与变更；`gh` 按仓库约定在沙箱外执行。
-- 当前分支或目标分支：按 merge-base 确定实际待合入 diff。
+- 当前分支或目标分支：按 `merge-base` 确定待合入 diff；若存在未提交的本地改动（例如修复复审期间），须以 `merge-base` 到当前工作区最终状态（含未提交 tracked 改动与本次相关 untracked 文件）为准，不只看 `merge-base...HEAD`。
 - 用户直接提供的 diff、PR 描述、lint 或测试输出。
 
 优先获取 PR 描述。缺少描述时仍可审查，但无法判断是否属于范围内的内容，放入「超出范围」汇总，不自行猜测需求。
@@ -49,7 +50,8 @@ current_user=$(gh api user -q .login)
 ## 输出与回复
 
 1. 先输出完整 review，包含所有 findings、有价值的非阻断 Design Suggestions（如有）、超出范围汇总和 verdict。
-2. 按 PR 归属处理：
+2. 按目标类型与 PR 归属处理：
+   - 仅本地分支（无 PR）：到此结束，不询问回复 PR。
    - 自审：不询问是否回复，也不默认写 PR；审查结果作为内部结果。用户明确要求回复时才回复。
    - 审查他人 PR：询问用户是否需要将结论回复到 PR。
    - 归属未知：按审查他人 PR 处理，先询问用户。

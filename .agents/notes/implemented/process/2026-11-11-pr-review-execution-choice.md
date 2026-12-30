@@ -25,6 +25,8 @@ PR 创建后，用户可能直接要求 review 而不指定执行方式。当前
 
 该判断只表示 PR 作者是否为当前 `gh` 登录账号，不表示当前 Agent 是否创建了 PR。`gh` 查询按仓库约定在沙箱外执行。
 
+`skills/git-workflow/references/issue-pr.md` 的独立 reviewer 派发细节后续统一收敛到 `skills/handle-review/references/review-loop.md`，第 5 步可选 review 扩展新增「独立 reviewer 并处理直到 LGTM」选项；当仅审查无 PR 的本地分支时 `skills/pr-review/SKILL.md` 跳过 PR 归属判断，且推送前已达成独立 reviewer LGTM 时创建 PR 后跳过二次询问，详见 [本地分支收尾、独立审查闭环与本地提交授权](2026-12-30-branch-finish-review-loop-and-local-commit.md)。
+
 ## Alternatives considered
 
 ### 始终由当前会话审查
